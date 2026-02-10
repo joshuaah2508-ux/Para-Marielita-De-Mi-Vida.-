@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para Marielita ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        /* Estrellas de fondo */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.3;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 30px 20px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 85%;
+            max-width: 320px;
+            z-index: 10;
+            border: 3px solid #fff;
+        }
+
+        h1 { color: #d63031; font-size: 24px; margin-bottom: 10px; }
+        p { color: #c0392b; font-size: 18px; font-weight: bold; margin-bottom: 25px; }
+
+        /* Contenedor de botones para que no se encimen */
+        .contenedor-botones {
+            display: flex;
+            flex-direction: column; /* Uno arriba del otro en móvil para mejor espacio */
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            min-height: 120px;
+        }
+
+        .btn {
+            width: 150px; /* Tamaño fijo para que sean iguales */
+            padding: 15px 0;
+            border-radius: 50px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 18px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            z-index: 11;
+        }
+
+        #btnSi {
+            background: #2ecc71;
+            color: white;
+            order: 1; /* El SI siempre arriba primero */
+        }
+
+        #btnNo {
+            background: #e74c3c;
+            color: white;
+            transition: 0.2s;
+            order: 2;
+        }
+
+        .elemento {
+            position: fixed;
+            bottom: -50px;
+            animation: volar linear forwards;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes volar {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card" id="tarjeta">
+    <div id="contenido">
+        <h1>Marielita de mi corazón ❤️</h1>
+        <p>¿Quieres ser mi San Valentín?</p>
+        
+        <div class="contenedor-botones">
+            <button class="btn" id="btnSi" onclick="aceptar()">¡SÍ! 😍</button>
+            <button class="btn" id="btnNo" onmouseover="moverBoton()" onclick="moverBoton()">No 😢</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function crearElemento() {
+        const el = document.createElement("div");
+        el.className = "elemento";
+        const tipos = ["❤️", "💖", "💕", "🌸", "✨", "💝"];
+        el.innerHTML = tipos[Math.floor(Math.random() * tipos.length)];
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.fontSize = (Math.random() * 20 + 20) + "px";
+        const duracion = Math.random() * 3 + 3;
+        el.style.animationDuration = duracion + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), duracion * 1000);
+    }
+    
+    setInterval(crearElemento, 250);
+
+    function moverBoton() {
+        const btnNo = document.getElementById("btnNo");
+        // Cuando se mueve, se vuelve absoluto para escapar por toda la pantalla
+        btnNo.style.position = "fixed"; 
+        const x = Math.random() * (window.innerWidth - btnNo.offsetWidth - 20);
+        const y = Math.random() * (window.innerHeight - btnNo.offsetHeight - 20);
+        btnNo.style.left = x + "px";
+        btnNo.style.top = y + "px";
+    }
+
+    function aceptar() {
+        const t = document.getElementById("tarjeta");
+        t.innerHTML = `
+            <h1 style="font-size: 30px;">¡SÍII! 💖</h1>
+            <p style="font-size: 20px;">¡Sabía que aceptarías!</p>
+            <div style="font-size: 60px;">👩‍❤️‍👨</div>
+        `;
+        setInterval(crearElemento, 80);
+    }
+</script>
+
+</body>
+</html>
